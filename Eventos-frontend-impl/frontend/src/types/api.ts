@@ -12,12 +12,13 @@ export interface EventoCreateDto {
   fechaInicio: string; // ISO Date
   fechaFin: string; // ISO Date
   maximoAsistentes: number;
+  organizadorId?: string; // Optional for creation if inferred, or required
 }
 
 export interface Evento extends EventoCreateDto {
   id: string;
   publicado: boolean;
-  // Add other fields that might come from the backend
+  organizadorId: string;
 }
 
 export interface CrearMapaRequest {
@@ -27,4 +28,17 @@ export interface CrearMapaRequest {
 export interface AsientoActionDto {
   fila: string;
   numero: number;
+}
+
+export interface Asiento {
+  id: string;
+  fila: string;
+  numero: number;
+  estado: 'Disponible' | 'Reservado' | 'Ocupado';
+  precio?: number;
+}
+
+export interface MapaAsientos {
+  eventoId: string;
+  asientos: Asiento[];
 }
